@@ -7,6 +7,10 @@ private int attackBonus;
 private int defenseBonus;
 private int healingAmount;
 
+public int GetDefenseBonus()
+{
+    return defenseBonus;
+}
  public Item(string name, int attack, int defense, int healing)
     {
         this.itemName = name;

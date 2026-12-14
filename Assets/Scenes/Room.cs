@@ -7,8 +7,9 @@ public class Room : MonoBehaviour
     private int gold;
     private Enemy enemy;
     private Item item;
-    private List<Room> connectedRooms = new List<Room>();
-
+    private Room[] connectedRooms = new Room[2];
+    private int connectionCount = 0;
+    
     /// <summary>
     /// Creates a room with its details and contents.
     /// </summary>
@@ -44,20 +45,25 @@ public class Room : MonoBehaviour
             Debug.Log("Item: " + item.Describe());
         }
 
-        if (connectedRooms.Count > 0)
+        if (connectionCount > 0)
         {
-            Debug.Log("Available exits:");
+          Debug.Log("Available exits:");
 
-            for (int i = 0; i < connectedRooms.Count; i++)
-            {
-                Debug.Log((i + 1) + ". " + connectedRooms[i].GetName());
-            }
-        }
+         for (int i = 0; i < connectionCount; i++)
+              {
+                 Debug.Log((i + 1) + ". " + connectedRooms[i].GetName());
+              }
+}
     }
 
-    public void AddConnection(Room room)
+
+   public void AddConnection(Room room)
     {
-        connectedRooms.Add(room);
+         if (connectionCount < connectedRooms.Length)
+             {
+                 connectedRooms[connectionCount] = room;
+                 connectionCount++;
+             }
     }
 
    
@@ -66,13 +72,20 @@ public class Room : MonoBehaviour
         return roomName;
     }
 
-   
-    public List<Room> GetConnections()
+   public Room GetConnection(int index)
+{
+    if (index >= 0 && index < connectionCount)
     {
-        return connectedRooms;
+        return connectedRooms[index];
     }
 
-    
+    return null;
+}
+
+    public int GetConnectionCount()
+    {
+        return connectionCount;
+    }
     public Enemy GetEnemy()
     {
         return enemy;
